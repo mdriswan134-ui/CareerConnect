@@ -1,0 +1,8 @@
+Flask
+Flask-Cors
+Flask-JWT-Extended
+mysql-connector-python
+python-dotenv
+Werkzeug
+prometheus-flask-exporter
+gunicorn
