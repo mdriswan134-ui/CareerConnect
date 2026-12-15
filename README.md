@@ -1,10 +1,10 @@
-#CareerConnect - Job Portal & Recruitment Platform
+## CareerConnect - Job Portal & Recruitment Platform
 
-#Project Overview
+## Project Overview
 
 CareerConnect is a Job Portal and Recruitment Platform that connects job seekers with employers. Users can explore job opportunities, apply for jobs, and manage their applications.
 
-#Technologies Used
+## Technologies Used
 
 Frontend
 
@@ -46,7 +46,7 @@ CareerConnect/
 │   └── style.css
 └── .gitignore
 
-#Project Features
+## Project Features
 
 - User Registration and Login
 - Job Search
@@ -55,7 +55,7 @@ CareerConnect/
 - Job Management
 - Application Management
 
-#DevOps Implementation
+## DevOps Implementation
 
 - Source Code Management using GitHub
 - CI/CD using Jenkins
@@ -63,7 +63,7 @@ CareerConnect/
 - Container Orchestration using Kubernetes
 - Monitoring using Prometheus and Grafana
 
-#Project Status
+## Project Status
 
 Development in Progress
 ## Project Status
