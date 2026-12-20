@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: careerconnect-backend
+  namespace: careerconnect
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: careerconnect-backend
+  template:
+    metadata:
+      labels:
+        app: careerconnect-backend
+    spec:
+      containers:
+        - name: backend
+          image: mdriswan/careerconnect-backend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: careerconnect-secret

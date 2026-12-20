@@ -55,12 +55,25 @@ app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
 CORS(app)
 
+
+
 app.config["JWT_SECRET_KEY"] = os.getenv(
     "JWT_SECRET_KEY",
     "change-this-secret-before-deployment"
 )
 
 jwt = JWTManager(app)
+
+@jwt.unauthorized_loader
+def missing_token_callback(error):
+    print("JWT UNAUTHORIZED ERROR:", error)
+    return jsonify({"message": str(error)}), 401
+
+
+@jwt.invalid_token_loader
+def invalid_token_callback(error):
+    print("JWT INVALID TOKEN ERROR:", error)
+    return jsonify({"message": str(error)}), 401
 
 metrics = PrometheusMetrics(app)
 
@@ -632,7 +645,7 @@ def admin_applications():
                 applications.user_id,
                 applications.job_id,
                 applications.status,
-                applications.applied_at,
+                applications.created_at AS applied_at,
                 users.name AS candidate_name,
                 users.email AS candidate_email,
                 jobs.title AS job_title,
@@ -739,29 +752,18 @@ def update_application_status(application_id):
 # HEALTH CHECK
 # =====================================
 
-@app.route("/health", methods=["GET"])
+@app.route('/health')
 def health():
-
-    conn = None
-    cursor = None
-
     try:
-        conn, cursor = get_cursor_connection()
-
+        conn = get_db_connection()
+        cursor = conn.cursor()
         cursor.execute("SELECT 1")
-
-        return jsonify({
-            "status": "healthy",
-            "database": "connected"
-        }), 200
-
+        cursor.fetchone()      
+        cursor.close()
+        conn.close()
+        return jsonify({"status": "healthy", "database": "connected"})
     except Exception as e:
-        print("Health check error:", e)
-
-        return jsonify({
-            "status": "unhealthy",
-            "database": "disconnected"
-        }), 500
+        return jsonify({"status": "unhealthy", "database": "disconnected", "error": str(e)}), 500
 
     finally:
         if cursor:
@@ -882,13 +884,14 @@ def get_admin_jobs():
         }), 200
 
     except Exception as e:
-
-        print("Get Jobs Error:", str(e))
+        import traceback
+        traceback.print_exc()
+        print("Admin applications error:", repr(e))
 
         return jsonify({
-            "message": "Failed to fetch jobs"
-        }), 500
-
+        "message": "Unable to fetch applications",
+        "error": str(e)
+    }), 500
     finally:
 
         if cursor:
@@ -990,7 +993,7 @@ def delete_job(job_id):
 if __name__ == "__main__":
 
     app.run(
-        host="3.10.217.165",
+        "0.0.0.0",
         port=5000,
         debug=True
     )
