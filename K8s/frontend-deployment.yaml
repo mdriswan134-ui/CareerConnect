@@ -14,8 +14,7 @@ spec:
         app: careerconnect-frontend
     spec:
       containers:
-        - name: backend
+        - name: frontend
           image: mdriswan/careerconnect-frontend:latest
-          imagePullPolicy: Always
           ports:
             - containerPort: 80

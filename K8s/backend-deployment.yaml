@@ -16,7 +16,6 @@ spec:
       containers:
         - name: backend
           image: mdriswan/careerconnect-backend:latest
-          imagePullPolicy: Always
           ports:
             - containerPort: 5000
           envFrom:

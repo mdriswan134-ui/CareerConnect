@@ -1,4 +1,4 @@
-const API_URL = "http://35.178.239.172:5000/api";
+const API_URL = "http://13.40.166.25:30001/api";
 
 // =====================================
 // COMMON HELPER
