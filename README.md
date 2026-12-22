@@ -65,9 +65,28 @@ CareerConnect/
 
 ## Project Status
 
-Development in Progress## CI/CD Pipeline
-Automated Jenkins CI/CD pipeline testing via GitHub Webhook.
-## Project Status
-Core Application Development Completed.
-DevOps Implementation In Progress.
+Core Application Development: Completed
 
+DevOps Implementation: In Progress
+
+CI/CD Pipeline
+
+- GitHub integrated with Jenkins.
+- Automated builds configured using GitHub Webhooks.
+- Scheduled build execution configured using Jenkins.
+- Build status monitoring through Jenkins Dashboard.
+- Automated source code integration and build testing.
+
+Deployment Status
+
+- Docker Containerization: Completed / In Progress
+- Kubernetes Orchestration: In Progress
+- Prometheus Monitoring: Pending
+- Grafana Dashboard: Pending
+
+Future Enhancements
+
+- Complete Kubernetes Deployment.
+- Configure Prometheus and Grafana Monitoring.
+- Implement end-to-end CI/CD automation.
+- Improve application security and scalability.
